@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHASS Van Wishlist</title>
+<title>CHASS Vehicle Wishlist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
@@ -196,91 +196,90 @@ tfoot td{font-weight:800;border-bottom:0}
 @media(max-width:900px){.head{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}.nav{display:none}.top .fbbtn{display:none}.fbbtn.big{font-size:16px;padding:8px 20px;width:100%;justify-content:center;text-align:center}.totals{gap:8px}.tot span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* vehicle tabs and view */
+.head{grid-template-columns:minmax(0,1fr)}
+.head h1{max-width:20ch}
+.vtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:clamp(24px,3vw,40px);padding-bottom:clamp(24px,3vw,40px)}
+.vtab{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--heroink);background:color-mix(in srgb,var(--heroink) 8%,transparent);border:2px solid transparent;border-radius:14px;padding:14px 16px}
+.vtab:hover{background:color-mix(in srgb,var(--heroink) 14%,transparent)}
+.vtab[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:var(--heroink)}
+.vtab b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px}
+.vtab span{font-weight:700;font-size:14px}
+.vtab small{font-size:13px}
+.vbar{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden;margin-top:6px}
+.vbar i{display:block;height:100%;background:var(--bluefill)}
+.vtab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.vview{background:var(--track)}
+.vview h2{font-size:clamp(28px,4vw,44px)}
+.vfig{max-width:860px;margin:28px auto 0}
+.vfig svg{display:block;width:100%;height:auto;max-height:400px}
+.legend{justify-content:center}
+.cap:empty,[hidden]{display:none!important}
 </style>
+
 </head>
 <body>
 <header class="hero band">
   <div class="wrap">
     <div class="top">
       <a class="logo" href="#" id="logo"></a>
-      <details class="vans" id="vans"><summary>Our vans <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></summary><div class="vmenu" id="vmenu"></div></details>
-      <nav class="nav"><a href="#wishlist">Wishlist</a><a href="#give">Donate items</a><a href="#media">In the media</a><a href="#how">How it works</a><a href="#about">About us</a></nav>
-      <a class="fbbtn" id="fbtop" href="#"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Follow the build on Facebook</a>
+      <details class="vans" id="vans"><summary>Our vehicles <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></summary><div class="vmenu" id="vmenu"></div></details>
+      <nav class="nav"><a href="#give">Donate items</a><a href="#how">How it works</a><a href="#about">About us</a><a href="#media">In the media</a></nav>
+      <a class="fbbtn" id="fbtop" href="#">FBICON Follow the build on Facebook</a>
     </div>
     <div class="head">
       <div>
-        <h1>Help us turn old vans into safe places to sleep</h1>
-        <p>We fix up vans for people sleeping rough around Caloundra and the Sunshine Coast. Pick a part below, pay for it, and watch the van fill in as it gets funded.</p>
-        <a class="fbbtn big" id="fbhero" href="#"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Follow every step of the build on Facebook</a>
+        <h1>Help us turn old vehicles into safe places to sleep</h1>
+        <p>We fix up vans and cars for people sleeping rough around Caloundra and the Sunshine Coast. Choose a vehicle, pick a part it needs, and watch it fill in as it gets funded.</p>
+        <a class="fbbtn big" id="fbhero" href="#">FBICON Follow every step of the build on Facebook</a>
       </div>
-      <div class="totals" id="totals"></div>
     </div>
-    <div class="nowfor"><span class="pill">Now raising for</span><h2>Van Two</h2><span class="tgt" id="tgt"></span></div>
-    <div class="fig"><svg id="van" viewBox="0 0 640 300" role="img" aria-label="Van with the parts it still needs"></svg></div>
-    <div class="legend"><span><i class="sw f"></i>Funded</span><span><i class="sw p"></i>Partly funded</span><span><i class="sw n"></i>Still needed</span><span>Tap a part to see its tag</span></div>
+    <div class="vtabs" id="vtabs" role="tablist" aria-label="Choose a vehicle"></div>
   </div>
 </header>
 
 <main>
-<section class="band pilot" id="van-one">
+<section class="band vview" id="vehicle" aria-live="polite">
   <div class="wrap">
     <div class="phead">
       <div>
-        <h2 id="p1name">Van One aka Calvan: our pilot project</h2>
-        <p id="p1text">Our first van is finished and ready to hand over. Here is every step it went through, and every dollar that went into it.</p>
+        <h2 id="vtitle"></h2>
+        <p id="vintro"></p>
       </div>
-      <span class="badge" id="p1badge">Handover on 18 December</span>
+      <span class="badge" id="vbadge"></span>
     </div>
-    <ol class="track" id="p1track"></ol>
-    <div class="fig p1fig"><svg id="van1" viewBox="0 0 640 300" role="img" aria-label="Van One with every part done"></svg><p class="cap">Every part on Calvan is done.</p></div>
-    <div class="money" id="p1money"></div>
-    <div class="ledger">
-      <h3>Where the money went</h3>
-      <p>Every purchase and donated item for this van, so you can see exactly where your money goes. Donated items are shown at the value they were given at.</p>
-      <div class="lfilt" role="group" aria-label="Filter spending" id="p1filt"></div>
-      <div class="scroll"><table class="stack" id="p1table"></table></div>
-      <p class="thanks" id="p1thanks"></p>
-    </div>
-  </div>
-</section>
+    <ol class="track" id="vtrack"></ol>
+    <div class="fig vfig"><svg id="vpic" viewBox="0 0 640 300" role="img"></svg></div>
+    <div class="legend" id="vlegend"><span><i class="sw f"></i>Done or funded</span><span><i class="sw p"></i>Partly funded</span><span><i class="sw n"></i>Still needed</span><span>Tap a part to see its tag</span></div>
+    <p class="cap" id="vcap"></p>
+    <div class="money" id="vmoney"></div>
 
-<section class="band" id="wishlist">
-  <div class="wrap">
-    <div class="listhead">
-      <h2 id="vanname">Van Two wishlist</h2>
-      <a class="givetop" href="#give">Donate an item or your time</a>
-      <div class="filters" role="group" aria-label="Filter items">
-        <button class="chip" data-f="all" aria-pressed="true">All parts</button>
-        <button class="chip" data-f="needed" aria-pressed="false">Still needed</button>
-        <button class="chip" data-f="funded" aria-pressed="false">Funded</button>
+    <div id="vwish">
+      <div class="listhead">
+        <h3 class="sub" id="vwishtitle">Still needed</h3>
+        <a class="givetop" href="#give">Donate an item or your time</a>
+        <div class="filters" role="group" aria-label="Filter items" id="vfilters">
+          <button class="chip" data-f="all" aria-pressed="true">All parts</button>
+          <button class="chip" data-f="needed" aria-pressed="false">Still needed</button>
+          <button class="chip" data-f="funded" aria-pressed="false">Funded</button>
+        </div>
       </div>
+      <div class="grid" id="vgrid"></div>
     </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
 
-<section class="band jazz" id="jazz">
-  <div class="wrap">
-    <div class="phead">
-      <div>
-        <h2 id="jzname">Honda Jazz aka Jazzy Jazz</h2>
-        <p>A small 2006 Honda Jazz, donated to us and being fitted out for someone who needs a safe place to sleep. Here's what's still needed to get it on the road, and everything spent on it so far.</p>
-      </div>
-      <span class="badge" id="jzbadge"></span>
-    </div>
-    <div class="money" id="jzmoney"></div>
-    <h3 class="sub">Still needed</h3>
-    <div class="grid" id="jzgrid"></div>
-    <div class="ledger">
+    <div class="ledger" id="vledger">
       <h3>Where the money went</h3>
-      <p>Everything bought or donated for the Jazz so far.</p>
-      <div class="scroll"><table class="stack" id="jztable"></table></div>
-      <p class="thanks" id="jzthanks"></p>
+      <p>Every purchase and donated item, so you can see exactly where your money goes. Donated items are shown at the value they were given at.</p>
+      <div class="lfilt" role="group" aria-label="Filter spending" id="vlfilt"></div>
+      <div class="scroll"><table class="stack" id="vtable"></table></div>
+      <p class="thanks" id="vthanks"></p>
     </div>
-    <div class="ledger">
+
+    <div class="ledger" id="vfuture">
       <h3>Repairs coming up</h3>
       <p>Mechanics have flagged these for later. Prices are estimates, from low to high.</p>
-      <div class="scroll"><table class="stack" id="jzfuture"></table></div>
+      <div class="scroll"><table class="stack" id="vftable"></table></div>
     </div>
   </div>
 </section>
@@ -289,7 +288,7 @@ tfoot td{font-weight:800;border-bottom:0}
   <div class="wrap gv">
     <div>
       <h2>Got something to give instead of money?</h2>
-      <p>Lots of what goes into our vans is donated. If you have something in good working order, or a few hours and a skill to share, we'd love to hear from you.</p>
+      <p>Lots of what goes into our vehicles is donated. If you have something in good working order, or a few hours and a skill to share, we'd love to hear from you.</p>
       <ul class="gl"><li>Solar panels and controllers</li><li>Batteries</li><li>Fridges and fans</li><li>Mattresses, bedding and curtains</li><li>Tools, paint and building materials</li><li>Your time: mechanics, panel beating, 12V wiring, carpentry, sewing or just a spare pair of hands</li></ul>
     </div>
     <div class="gbox">
@@ -306,9 +305,9 @@ tfoot td{font-weight:800;border-bottom:0}
   <div class="wrap">
     <h2>How it works</h2>
     <div class="steps">
-      <div><b>Pick a part</b><p>Every tag is a real thing the van needs, priced from a quote. Pay for the whole part or chip in towards it.</p></div>
+      <div><b>Pick a part</b><p>Every tag is a real thing a vehicle needs, priced from a quote. Pay for the whole part or chip in towards it.</p></div>
       <div><b>Pay securely</b><p>Pay by PayPal or bank transfer. Use the reference shown so we know which part your money is for.</p></div>
-      <div><b>See it fitted</b><p>We mark the part as funded here and post photos on Facebook when it goes into the van.</p></div>
+      <div><b>See it fitted</b><p>We mark the part as funded here and post photos on Facebook when it goes in.</p></div>
     </div>
   </div>
 </section>
@@ -317,8 +316,8 @@ tfoot td{font-weight:800;border-bottom:0}
   <div class="wrap about">
     <div>
       <h2>About us</h2>
-      <p id="abouttext">CHASS (Caloundra Homeless Action for Safe Sleeps) is a small group of local volunteers on the Sunshine Coast. We take donated or low-cost vans and fit them out with a bed, power, insulation and the repairs they need to be safe and roadworthy, then hand them over to someone who needs a place to sleep.</p>
-      <p><strong>100% of what you give goes into the vans.</strong> We take no fees, wages or management costs. Every dollar raised and every item donated is spent on the parts and costs of getting a van up and running.</p>
+      <p>CHASS (Caloundra Homeless Action for Safe Sleeps) is a small group of local volunteers on the Sunshine Coast. We take donated or low-cost vans and cars and fit them out with a bed, power, insulation and the repairs they need to be safe and roadworthy, then hand them over to someone who needs a place to sleep.</p>
+      <p><strong>100% of what you give goes into the vehicles.</strong> We take no fees, wages or management costs. Every dollar raised and every item donated is spent on the parts and costs of getting a vehicle up and running.</p>
     </div>
     <div class="note">
       <h3>Good to know</h3>
@@ -328,6 +327,7 @@ tfoot td{font-weight:800;border-bottom:0}
     </div>
   </div>
 </section>
+
 <section class="band media" id="media">
   <div class="wrap">
     <h2>In the media</h2>
@@ -358,27 +358,147 @@ const CONFIG = {
   name: "CHASS",
   fullName: "Caloundra Homeless Action for Safe Sleeps",
   logo: "data:image/webp;base64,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",   /* logo is built into the page */
-  vanName: "Van Two",
   facebook: "https://www.facebook.com/chass4551",
   email: "caloundrahomelessaction@gmail.com",
   paypalEmail: "",       /* the email of your PayPal Business account */
   bank: { name: "", bsb: "", account: "", payid: "" }
 };
-/* media coverage: add the newest at the top. date is how you want it shown. */
+
+/* media coverage: add the newest at the top. */
 const MEDIA = [
   /* {outlet:"Sunshine Coast News", title:"Headline of the article", date:"December 2026", link:"https://..."}, */
 ];
-/* HONDA JAZZ: being given to someone who needs it */
-const JAZZ = {
-  name: "Honda Jazz aka Jazzy Jazz",
-  status: "Getting road-ready",
-  /* what we've spent and what was donated */
-  spend: [
-    {item:"2006 Honda Jazz", category:"Vehicle", from:"", date:"", amount:200.00, donated:true, by:"a parishioner of St Andrews Caloundra"},
-    {item:"Safety certificate", category:"Roadworthy", from:"Adrian's Mechanical, Warana", date:"", amount:80.00, donated:true, by:"Adrian's Mechanical, Warana"},
-    {item:"Mattress", category:"Comfort", from:"Clark Rubber", date:"12 Sep 2026", amount:259.00},
-    {item:"Manchester (bedding)", category:"Comfort", from:"Lifeline", date:"12 Sep 2026", amount:8.00},
-    {item:"Key", category:"Vehicle", from:"Mister Minit", date:"24 Sep 2026", amount:30.00},
+
+/* EVERY VEHICLE. To add a new one, copy a block and change it.
+   milestones: done:true when reached, ready:true for the one that is next up.
+   done: parts drawn as finished on the picture.
+   items: things people can fund. raised = money in so far (set equal to price when paid).
+   spend: what was bought or donated. donated:true for gifts, by: who gave it, amount:null if no value.
+   future: repairs coming up, with low and high estimates. */
+const VEHICLES = [
+  {
+    key:"van-one", kind:"van",
+    menu:"Van One aka Calvan", short:"Calvan",
+    title:"Van One aka Calvan: our pilot project",
+    status:"Handover on 18 December", menuStatus:"Handover 18 Dec",
+    intro:"Our first van is finished and ready to hand over. Here is every step it went through, and every dollar that went into it.",
+    milestones:[
+    {name:"Van purchased", done:true},
+    {name:"Interior", done:true},
+    {name:"Exterior", done:true},
+    {name:"Mechanicals finished", done:true},
+    {name:"Roadworthy complete", done:true},
+    {name:"Handover", done:false, ready:true, date:"18 December 2026"}
+  ],
+    /* parts drawn as finished on the picture */
+    done:["van", "solar", "controller", "battery", "wiring", "fan", "curtains", "bed", "sealant", "degreaser", "primer", "filler"],
+    doneCaption:"Every part on Calvan is done.",
+    items:[],
+    funding:[
+    {source:"GoFundMe", amount:888.48}
+  ],
+    spend:[
+    {item:"Van purchase", category:"Purchase", from:"", amount:2000},
+    {item:"Wire brushes for drill", category:"Exterior", from:"Bunnings", amount:25.60, donated:true, by:"Mark and Trudy"},
+    {item:"Melamine sheet", category:"Interior", from:"Bunnings", amount:37.95},
+    {item:"Screws", category:"Interior", from:"Bunnings", amount:12.75},
+    {item:"Paint", category:"Exterior", from:"Bunnings", amount:18},
+    {item:"Thinners and particle board for bed", category:"Interior", from:"Bunnings", amount:77.24, donated:true, by:"Mark and Trudy"},
+    {item:"Back seal", category:"Exterior", from:"Cricks Caloundra", amount:7.70},
+    {item:"Degreaser, primer filler", category:"Exterior", from:"Supercheap Auto", amount:62.96},
+    {item:"A/C belt, power steering belt and rocker cover gasket", category:"Mechanical", from:"Burson Auto Parts", amount:68.15},
+    {item:"Sanding discs and gap filler", category:"Exterior", from:"Bunnings", amount:120.41},
+    {item:"Paint and knife blades", category:"Exterior", from:"Bunnings", amount:23.95},
+    {item:"Dust masks", category:"Exterior", from:"Bunnings", amount:10.95},
+    {item:"Grease for new bearings", category:"Mechanical", from:"Bunnings", amount:26.50},
+    {item:"Bolts for bumper", category:"Exterior", from:"Bunnings", amount:10},
+    {item:"12V cable", category:"Electrical and solar", from:"Boswell Industries", amount:25},
+    {item:"2 battery boxes for solar batteries", category:"Electrical and solar", from:"BCF", amount:59.98},
+    {item:"Masking tape, magnets and spray paint", category:"Exterior", from:"Bunnings", amount:33},
+    {item:"Headliner glue", category:"Interior", from:"Repco", amount:29},
+    {item:"Thermal headliner", category:"Interior", from:"Repco", amount:145},
+    {item:"Left indicator and front bumper", category:"Exterior", from:"Kawana Auto Wreckers", amount:120},
+    {item:"Solar fuse and connections", category:"Electrical and solar", from:"Your Caravan Man", amount:29, donated:true, by:"Arthur"},
+    {item:"Glue, screws and wood", category:"Interior", from:"Bunnings", amount:70.15, donated:true, by:"Mark and Trudy"},
+    {item:"Roof panel work: 2 days of skilled labour and materials", category:"Exterior", from:"", amount:null, donated:true, by:"Rob's Relics in Baringa"},
+    {item:"Windscreen", category:"Exterior", from:"Auto Superstore", amount:185},
+    {item:"Windscreen installation", category:"Exterior", from:"", amount:125},
+    {item:"Wipers, brake pads, rotors, window regulators and wheel bearings", category:"Mechanical", from:"Auto Superstore", amount:388.93},
+    {item:"2 x 100W solar batteries", category:"Electrical and solar", from:"", amount:null, donated:true, by:"Arthur"},
+    {item:"12V wiring and installation work", category:"Electrical and solar", from:"", amount:null, donated:true, by:"Arthur"},
+    {item:"Solar panels", category:"Electrical and solar", from:"", amount:null, donated:true, by:"Nadine"},
+    {item:"Fan for inside the van", category:"Interior", from:"", amount:null, donated:true, by:"Nadine"},
+    {item:"Magnets for curtains", category:"Interior", from:"", amount:6.60},
+    {item:"Sealant for solar panel racks", category:"Electrical and solar", from:"", amount:26.60},
+    {item:"Electrical tape", category:"Electrical and solar", from:"", amount:5.80},
+    {item:"Cable clamps", category:"Electrical and solar", from:"", amount:12.01},
+    {item:"Muffler repair", category:"Mechanical", from:"", amount:220}
+  ],
+    future:[]
+  },
+  {
+    key:"van-two", kind:"van",
+    menu:"Van Two", short:"Van Two",
+    title:"Van Two",
+    status:"Raising now", menuStatus:"Raising now",
+    intro:"We've been offered a few vans and are raising the money to buy the best one and fit it out. Pick a part below, pay for it, and watch the van fill in as it gets funded.",
+    milestones:[
+    {name:"Van purchased", done:false, ready:true},
+    {name:"Interior", done:false},
+    {name:"Exterior", done:false},
+    {name:"Mechanicals finished", done:false},
+    {name:"Roadworthy complete", done:false},
+    {name:"Handover", done:false}
+  ],
+    done:[],
+    items:[
+    {id:"van", name:"Buy the van", price:3000, raised:0, note:"We've been offered a few vans. This buys the best one to fit out.", part:"van"},
+    {id:"solar", name:"Solar panel", price:60, raised:0, note:"Charges the batteries during the day.", part:"solar"},
+    {id:"controller", name:"Solar controller", price:40, raised:0, note:"Safely manages charging from the panel to the batteries.", part:"controller"},
+    {id:"battery", name:"Batteries (2 x $100)", price:200, raised:0, note:"Power for lights, fans, the fridge and phone charging overnight.", part:"battery"},
+    {id:"wiring", name:"Wiring", price:15, raised:0, note:"Connects the solar, batteries and fittings.", part:"wiring"},
+    {id:"fridge", name:"Fridge", price:60, raised:0, note:"Keeps food fresh and safe.", part:"fridge"},
+    {id:"fan", name:"Fans", price:30, raised:0, note:"Air flow on hot Sunshine Coast nights.", part:"fan"},
+    {id:"mattress", name:"Mattress", price:120, raised:0, note:"A proper night's sleep starts here.", part:"mattress"},
+    {id:"frame", name:"Bed frame", price:50, raised:0, note:"Built in, with storage underneath.", part:"frame"},
+    {id:"curtains", name:"Curtains", price:20, raised:0, note:"Privacy and a dark place to sleep.", part:"curtains"},
+    {id:"sealant", name:"Sealant (4 x $25)", price:100, raised:0, note:"We go through a lot sealing the van up against rain and leaks.", part:"sealant"},
+    {id:"degreaser", name:"Degreaser", price:20, raised:0, note:"Cleans years of grime off before any repairs or paint.", part:"degreaser"},
+    {id:"primer", name:"Primer", price:30, raised:0, note:"Protects bare metal and gets the body ready for paint.", part:"primer"},
+    {id:"filler", name:"Filler", price:50, raised:0, note:"Fills dents and rust holes in the body.", part:"filler"}
+  ],
+    funding:[],
+    spend:[],
+    future:[]
+  },
+  {
+    key:"jazz", kind:"car",
+    menu:"Jazzy Jazz (Honda Jazz)", short:"Jazzy Jazz",
+    title:"Honda Jazz aka Jazzy Jazz",
+    status:"Getting road-ready", menuStatus:"Raising now",
+    intro:"A small 2006 Honda Jazz, donated to us and being fitted out for someone who needs a safe place to sleep. Here's what's still needed to get it on the road, and everything spent on it so far.",
+    milestones:[
+    {name:"Car donated", done:true},
+    {name:"Interior", done:true},
+    {name:"Exterior", done:false, ready:true},
+    {name:"Mechanicals finished", done:false},
+    {name:"Roadworthy complete", done:false},
+    {name:"Handover", done:false}
+  ],
+    done:["car","mattress","curtains","shields","sunshade","fan","switch"],
+    items:[
+    {id:"jazz-rego", name:"12 months rego with CTP", price:671.80, raised:0, note:"Keeps the car legal and insured on the road for a year. Qld Transport.", part:"plate"},
+    {id:"jazz-screen", name:"Windscreen replacement", price:385, raised:0, note:"Quoted by Geoff at Coastal Discount Windscreens, Landsborough.", part:"windscreen"},
+    {id:"jazz-xfer", name:"Registration transfer fee", price:33.65, raised:0, note:"Puts the car in its new owner's name. Qld Transport.", part:"plate"},
+    {id:"jazz-mirror", name:"Rear view mirror", price:30, raised:0, note:"A replacement mirror from Supercheap Auto.", part:"mirror"}
+  ],
+    funding:[],
+    spend:[
+    {item:"2006 Honda Jazz", category:"Vehicle", from:"", date:"", amount:200, donated:true, by:"a parishioner of St Andrews Caloundra"},
+    {item:"Safety certificate", category:"Roadworthy", from:"Adrian's Mechanical, Warana", date:"", amount:80, donated:true, by:"Adrian's Mechanical, Warana"},
+    {item:"Mattress", category:"Comfort", from:"Clark Rubber", date:"12 Sep 2026", amount:259},
+    {item:"Manchester (bedding)", category:"Comfort", from:"Lifeline", date:"12 Sep 2026", amount:8},
+    {item:"Key", category:"Vehicle", from:"Mister Minit", date:"24 Sep 2026", amount:30},
     {item:"Rego and transfer to 29 Jan 2027", category:"Roadworthy", from:"Qld Transport", date:"7 Oct 2026", amount:221.15},
     {item:"Weather shields", category:"Comfort", from:"AUSGO 4WD Accessories", date:"20 Oct 2026", amount:69.99},
     {item:"Formshield", category:"Comfort", from:"Clark Rubber", date:"22 Oct 2026", amount:69.93},
@@ -387,20 +507,12 @@ const JAZZ = {
     {item:"Occy strap", category:"Comfort", from:"Silly Solly's", date:"31 Oct 2026", amount:5.50},
     {item:"Occy strap (extra on exchange)", category:"Comfort", from:"Silly Solly's", date:"2 Nov 2026", amount:0.50},
     {item:"Curtain wire, moisture and mozzie gear", category:"Comfort", from:"Bunnings", date:"5 Nov 2026", amount:110.48},
-    {item:"Power window switch", category:"Vehicle", from:"Kawana Auto Wreckers", date:"17 Nov 2026", amount:35.00},
-    {item:"Curtains", category:"Comfort", from:"", date:"17 Nov 2026", amount:30.00, donated:true, by:"a parishioner of St Peters Maroochydore"},
+    {item:"Power window switch", category:"Vehicle", from:"Kawana Auto Wreckers", date:"17 Nov 2026", amount:35},
+    {item:"Curtains", category:"Comfort", from:"", date:"17 Nov 2026", amount:30, donated:true, by:"a parishioner of St Peters Maroochydore"},
     {item:"Hooks and brackets", category:"Comfort", from:"Bunnings", date:"17 Nov 2026", amount:6.56},
     {item:"Power bank and 12V car port charger", category:"Comfort", from:"BCF Birtinya (20% discount from Ray)", date:"17 Nov 2026", amount:121.58}
   ],
-  /* still to do: these become tags people can fund. raised = money in so far. */
-  todo: [
-    {id:"jazz-rego", name:"12 months rego with CTP", price:671.80, raised:0, note:"Keeps the car legal and insured on the road for a year. Qld Transport."},
-    {id:"jazz-screen", name:"Windscreen replacement", price:385, raised:0, note:"Quoted by Geoff at Coastal Discount Windscreens, Landsborough."},
-    {id:"jazz-xfer", name:"Registration transfer fee", price:33.65, raised:0, note:"Puts the car in its new owner's name. Qld Transport."},
-    {id:"jazz-mirror", name:"Rear view mirror", price:30, raised:0, note:"A replacement mirror from Supercheap Auto."}
-  ],
-  /* future repairs: low and high estimates */
-  future: [
+    future:[
     {item:"Clutch", low:328, high:348, note:"New", by:"Adrian's Mechanical, Nov 2026"},
     {item:"Struts", low:null, high:null, note:"Price to come", by:"Adrian's Mechanical, Nov 2026"},
     {item:"Front strut top mounts", low:80, high:140, note:"New", by:"My Mobile Mechanic, Apr 2026"},
@@ -411,88 +523,8 @@ const JAZZ = {
     {item:"Rocker cover gasket", low:42, high:56, note:"New", by:"My Mobile Mechanic, Apr 2026"},
     {item:"Noisy gearbox", low:300, high:900, note:"Second-hand", by:"My Mobile Mechanic, Apr 2026"}
   ]
-};
-/* the "Our vans" menu at the top. Add a line for each new van. */
-const VANS = [
-  {name:"Van One aka Calvan", status:"Handover 18 Dec", link:"#van-one"},
-  {name:"Van Two", status:"Raising now", link:"#wishlist"},
-  {name:"Jazzy Jazz (Honda Jazz)", status:"Raising now", link:"#jazz"}
+  }
 ];
-/* raised = how much has come in for that part so far. Set it equal to price when it is fully paid. */
-const ITEMS = [
-  {id:"van",        name:"Buy the van", price:3000, raised:0, note:"We've been offered a few vans. This buys the best one to fit out."},
-  {id:"solar",      name:"Solar panel", price:60, raised:0, note:"Charges the batteries during the day."},
-  {id:"controller", name:"Solar controller", price:40, raised:0, note:"Safely manages charging from the panel to the batteries."},
-  {id:"battery",    name:"Batteries (2 x $100)", price:200, raised:0, note:"Power for lights, fans, the fridge and phone charging overnight."},
-  {id:"wiring",     name:"Wiring", price:15, raised:0, note:"Connects the solar, batteries and fittings."},
-  {id:"fridge",     name:"Fridge", price:60, raised:0, note:"Keeps food fresh and safe."},
-  {id:"fan",        name:"Fans", price:30, raised:0, note:"Air flow on hot Sunshine Coast nights."},
-  {id:"mattress",   name:"Mattress", price:120, raised:0, note:"A proper night's sleep starts here."},
-  {id:"frame",      name:"Bed frame", price:50, raised:0, note:"Built in, with storage underneath."},
-  {id:"curtains",   name:"Curtains", price:20, raised:0, note:"Privacy and a dark place to sleep."},
-  {id:"sealant",    name:"Sealant (4 x $25)", price:100, raised:0, note:"We go through a lot sealing the van up against rain and leaks."},
-  {id:"degreaser",  name:"Degreaser", price:20, raised:0, note:"Cleans years of grime off before any repairs or paint."},
-  {id:"primer",     name:"Primer", price:30, raised:0, note:"Protects bare metal and gets the body ready for paint."},
-  {id:"filler",     name:"Filler", price:50, raised:0, note:"Fills dents and rust holes in the body."}
-];
-
-/* VAN ONE (pilot project). done: true when finished. ready: true for the step that is next up. */
-const PILOT = {
-  name: "Van One aka Calvan: our pilot project",
-  status: "Handover on 18 December",
-  milestones: [
-    {name:"Van purchased", done:true, date:""},
-    {name:"Interior", done:true, date:""},
-    {name:"Exterior", done:true, date:""},
-    {name:"Mechanicals finished", done:true, date:""},
-    {name:"Roadworthy complete", done:true, date:""},
-    {name:"Handover", done:false, ready:true, date:"18 December 2026"}
-  ],
-  /* parts shown filled in on Van One's picture */
-  parts: ["van","solar","controller","battery","wiring","fan","curtains","bed","sealant","degreaser","primer","filler"],
-  /* money that came in */
-  funding: [
-    {source:"GoFundMe", amount:888.48}
-  ],
-  /* every cost. donated: true for items given to us, by: who gave it. amount: null if no value was put on it. */
-  spend: [
-    {item:"Van purchase", category:"Purchase", from:"", amount:2000.00},
-    {item:"Wire brushes for drill", category:"Exterior", from:"Bunnings", amount:25.60, donated:true, by:"Mark and Trudy"},
-    {item:"Melamine sheet", category:"Interior", from:"Bunnings", amount:37.95},
-    {item:"Screws", category:"Interior", from:"Bunnings", amount:12.75},
-    {item:"Paint", category:"Exterior", from:"Bunnings", amount:18.00},
-    {item:"Thinners and particle board for bed", category:"Interior", from:"Bunnings", amount:77.24, donated:true, by:"Mark and Trudy"},
-    {item:"Back seal", category:"Exterior", from:"Cricks Caloundra", amount:7.70},
-    {item:"Degreaser, primer filler", category:"Exterior", from:"Supercheap Auto", amount:62.96},
-    {item:"A/C belt, power steering belt and rocker cover gasket", category:"Mechanical", from:"Burson Auto Parts", amount:68.15},
-    {item:"Sanding discs and gap filler", category:"Exterior", from:"Bunnings", amount:120.41},
-    {item:"Paint and knife blades", category:"Exterior", from:"Bunnings", amount:23.95},
-    {item:"Dust masks", category:"Exterior", from:"Bunnings", amount:10.95},
-    {item:"Grease for new bearings", category:"Mechanical", from:"Bunnings", amount:26.50},
-    {item:"Bolts for bumper", category:"Exterior", from:"Bunnings", amount:10.00},
-    {item:"12V cable", category:"Electrical and solar", from:"Boswell Industries", amount:25.00},
-    {item:"2 battery boxes for solar batteries", category:"Electrical and solar", from:"BCF", amount:59.98},
-    {item:"Masking tape, magnets and spray paint", category:"Exterior", from:"Bunnings", amount:33.00},
-    {item:"Headliner glue", category:"Interior", from:"Repco", amount:29.00},
-    {item:"Thermal headliner", category:"Interior", from:"Repco", amount:145.00},
-    {item:"Left indicator and front bumper", category:"Exterior", from:"Kawana Auto Wreckers", amount:120.00},
-    {item:"Solar fuse and connections", category:"Electrical and solar", from:"Your Caravan Man", amount:29.00, donated:true, by:"Arthur"},
-    {item:"Glue, screws and wood", category:"Interior", from:"Bunnings", amount:70.15, donated:true, by:"Mark and Trudy"},
-    {item:"Roof panel work: 2 days of skilled labour and materials", category:"Exterior", from:"", amount:null, donated:true, by:"Rob's Relics in Baringa"},
-    {item:"Windscreen", category:"Exterior", from:"Auto Superstore", amount:185.00},
-    {item:"Windscreen installation", category:"Exterior", from:"", amount:125.00},
-    {item:"Wipers, brake pads, rotors, window regulators and wheel bearings", category:"Mechanical", from:"Auto Superstore", amount:388.93},
-    {item:"2 x 100W solar batteries", category:"Electrical and solar", from:"", amount:null, donated:true, by:"Arthur"},
-    {item:"12V wiring and installation work", category:"Electrical and solar", from:"", amount:null, donated:true, by:"Arthur"},
-    {item:"Solar panels", category:"Electrical and solar", from:"", amount:null, donated:true, by:"Nadine"},
-    {item:"Fan for inside the van", category:"Interior", from:"", amount:null, donated:true, by:"Nadine"},
-    {item:"Magnets for curtains", category:"Interior", from:"", amount:6.60},
-    {item:"Sealant for solar panel racks", category:"Electrical and solar", from:"", amount:26.60},
-    {item:"Electrical tape", category:"Electrical and solar", from:"", amount:5.80},
-    {item:"Cable clamps", category:"Electrical and solar", from:"", amount:12.01},
-    {item:"Muffler repair", category:"Mechanical", from:"", amount:220.00}
-  ]
-};
 /* ===== END OF EDIT PART ===== */
 
 const $ = s => document.querySelector(s);
@@ -502,40 +534,41 @@ const money2 = n => "$" + Number(n).toLocaleString("en-AU", {minimumFractionDigi
 const left = it => Math.max(0, it.price - it.raised);
 const state = it => it.raised >= it.price ? "f" : it.raised > 0 ? "p" : "n";
 const ref = it => (CONFIG.name + "-" + it.id).toUpperCase().slice(0, 18);
-let filter = "all", current = null, amount = 0;
+const sumBy = (a, f) => a.reduce((s, x) => s + (f(x) || 0), 0);
+const raisedOf = v => sumBy(v.items, i => Math.min(i.raised, i.price));
+const targetOf = v => sumBy(v.items, i => i.price);
+let cur = null, filter = "all", lf = "all", current = null, amount = 0;
 
-/* header, logo, links */
-$("#logo").innerHTML = CONFIG.logo
-  ? '<img src="' + esc(CONFIG.logo) + '" alt="' + esc(CONFIG.name) + ' logo"><span>' + esc(CONFIG.name) + '<small>' + esc(CONFIG.fullName) + '</small></span>'
-  : '<span class="mark">' + esc(CONFIG.name.charAt(0)) + '</span><span>' + esc(CONFIG.name) + '</span>';
-$("#vanname").textContent = CONFIG.vanName + " wishlist";
+/* ---------- header, logo, links ---------- */
+const FB = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
+$("#logo").innerHTML = '<img src="' + esc(CONFIG.logo) + '" alt="' + esc(CONFIG.name) + ' logo"><span>' + esc(CONFIG.name) + '<small>' + esc(CONFIG.fullName) + '</small></span>';
 $("#foot").textContent = "© " + new Date().getFullYear() + " " + CONFIG.fullName + " (" + CONFIG.name + ")";
 for (const a of [$("#fbtop"), $("#fbhero"), $("#fbfoot")]) {
+  if (a.innerHTML.includes("FBICON")) a.innerHTML = a.innerHTML.replace("FBICON", FB);
   if (CONFIG.facebook) { a.href = CONFIG.facebook; a.target = "_blank"; a.rel = "noopener"; } else a.style.display = "none";
 }
 const giveLink = what => "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("I'd like to donate: " + what) + "&body=" + encodeURIComponent("Hi CHASS,\n\nI'd like to donate " + what + ".\n\nWhat I have:\nMy suburb:\nBest way to contact me:\n");
 if (CONFIG.email) { $("#givemail").href = giveLink("an item or my time"); $("#giveaddr").textContent = "Or email " + CONFIG.email; } else $("#givemail").style.display = "none";
-if (CONFIG.facebook) { $("#givefb").href = "https://m.me/" + CONFIG.facebook.replace(/\/+$/, "").split("/").pop(); $("#givefb").target = "_blank"; $("#givefb").rel = "noopener"; } else $("#givefb").style.display = "none";
-$("#vmenu").innerHTML = VANS.map(v => '<a href="' + esc(v.link) + '">' + esc(v.name) + '<small>' + esc(v.status) + '</small></a>').join("") + '<span class="soon">Van Three and beyond<small>Coming</small></span>';
-$("#vmenu").addEventListener("click", e => { if (e.target.closest("a")) $("#vans").removeAttribute("open"); });
-document.addEventListener("click", e => { if (!e.target.closest("#vans")) $("#vans").removeAttribute("open"); });
+if (CONFIG.facebook) { const g = $("#givefb"); g.href = "https://m.me/" + CONFIG.facebook.replace(/\/+$/, "").split("/").pop(); g.target = "_blank"; g.rel = "noopener"; } else $("#givefb").style.display = "none";
+$("#contact").textContent = CONFIG.email ? "Questions? Email us at " + CONFIG.email + "." : "";
 $("#mgrid").innerHTML = MEDIA.length ? MEDIA.map(m => '<a class="art" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span class="src">' + esc(m.outlet) + '</span><h3>' + esc(m.title) + '</h3><small>' + esc(m.date || "") + (m.date ? " · " : "") + 'Read the article</small></a>').join("")
   : '<div class="empty">Stories about CHASS will appear here.' + (CONFIG.email ? ' Journalists can reach us at ' + esc(CONFIG.email) + '.' : '') + '</div>';
-$("#contact").textContent = CONFIG.email ? "Questions? Email us at " + CONFIG.email + "." : "";
 
-/* totals */
-const total = ITEMS.reduce((s, i) => s + i.price, 0);
-const raised = ITEMS.reduce((s, i) => s + Math.min(i.raised, i.price), 0);
-const nFunded = ITEMS.filter(i => state(i) === "f").length;
-$("#tgt").textContent = money(total) + " target, " + money(total - raised) + " to go";
-$("#totals").innerHTML =
-  '<div class="tot"><b>' + money(raised) + '</b><span>raised of ' + money(total) + '</span></div>' +
-  '<div class="tot"><b>' + nFunded + ' of ' + ITEMS.length + '</b><span>parts funded</span></div>' +
-  '<div class="tot"><b>' + money(total - raised) + '</b><span>still to go</span></div>' +
-  '<div class="bar"><i style="width:' + (raised / total * 100).toFixed(1) + '%"></i></div>';
+/* ---------- vehicle menu and tabs ---------- */
+$("#vmenu").innerHTML = VEHICLES.map(v => '<a href="#' + esc(v.key) + '">' + esc(v.menu) + '<small>' + esc(v.menuStatus) + '</small></a>').join("") + '<span class="soon">More on the way<small>Coming</small></span>';
+function drawTabs() {
+  $("#vtabs").innerHTML = VEHICLES.map(v => {
+    const t = targetOf(v), r = raisedOf(v), complete = !v.items.length;
+    const pct = complete ? 100 : t ? r / t * 100 : 0;
+    return '<a class="vtab" role="tab" href="#' + esc(v.key) + '" aria-selected="' + (cur && cur.key === v.key) + '">' +
+      '<b>' + esc(v.short) + '</b><span>' + esc(v.menuStatus) + '</span>' +
+      '<i class="vbar"><i style="width:' + pct.toFixed(0) + '%"></i></i>' +
+      '<small>' + (complete ? "Fully built" : money(r) + " of " + money(t) + " raised") + '</small></a>';
+  }).join("");
+}
 
-/* van drawing: each part has a shape keyed by item id */
-const PARTS = {
+/* ---------- pictures ---------- */
+const VAN_PARTS = {
   solar:      '<rect class="shape" x="100" y="38" width="250" height="16" rx="3"/>',
   fan:        '<rect class="shape" x="372" y="42" width="44" height="14" rx="4"/>',
   curtains:   '<path class="shape" d="M118 92h52l-14 56h-38zM242 92h-52l14 56h38z"/>',
@@ -551,100 +584,169 @@ const PARTS = {
   mattress:   '<rect class="shape" x="122" y="118" width="116" height="16" rx="6"/>',
   frame:      '<rect class="shape" x="122" y="136" width="116" height="12" rx="2"/>'
 };
-const order = ["primer","filler","degreaser","sealant","solar","fan","curtains","mattress","frame","bed","controller","fridge","wiring","battery"];
-function drawVan(svg, items, live) {
-  const byId = Object.fromEntries(items.map(i => [i.id, i]));
-  const style = st => st === "f"
-    ? 'fill="var(--bluefill)" stroke="var(--bluefill)" stroke-width="3"'
-    : st === "p" ? 'fill="url(#hatch' + svg.id + ')" stroke="var(--bluefill)" stroke-width="3"'
-    : 'fill="#ffffff" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 5"';
-  const tag = (id, it) => live ? '<g class="part" tabindex="0" role="button" data-id="' + esc(id) + '" aria-label="' + esc(it.name) + ', ' + (state(it) === "f" ? "funded" : money(left(it)) + " to go") + '" ' : '<g ';
-  let parts = "";
-  for (const id of order) {
-    const it = byId[id]; if (!it || !PARTS[id]) continue;
-    parts += tag(id, it) + style(state(it)) + '><title>' + esc(it.name) + '</title>' + PARTS[id] + '</g>';
+const VAN_ORDER = ["primer","filler","degreaser","sealant","solar","fan","curtains","mattress","frame","bed","controller","fridge","wiring","battery"];
+const CAR_PARTS = {
+  shields:    '<rect class="shape" x="262" y="84" width="70" height="8" rx="4"/><rect class="shape" x="346" y="84" width="88" height="8" rx="4"/>',
+  windscreen: '<path class="shape" d="M446 92q12-4 22 6l62 64h-44z"/>',
+  mattress:   '<rect class="shape" x="226" y="122" width="102" height="16" rx="6"/>',
+  curtains:   '<path class="shape" d="M258 98h20l-8 40h-58z"/>',
+  fan:        '<circle class="shape" cx="312" cy="111" r="10"/>',
+  sunshade:   '<rect class="shape" x="392" y="100" width="40" height="38" rx="3"/>',
+  mirror:     '<rect class="shape" x="462" y="126" width="24" height="15" rx="5"/>',
+  switch:     '<rect class="shape" x="356" y="152" width="22" height="9" rx="3"/>',
+  plate:      '<rect class="shape" x="58" y="180" width="16" height="32" rx="3"/>'
+};
+const CAR_ORDER = ["shields","windscreen","curtains","mattress","fan","sunshade","mirror","switch","plate"];
+const NAMES = {shields:"Weather shields", windscreen:"Windscreen", mattress:"Mattress", curtains:"Curtains", fan:"Fan and light", sunshade:"Sunshade", mirror:"Rear view mirror", switch:"Power window switch", plate:"Rego and transfer", car:"The car", van:"The van",
+  solar:"Solar panel", controller:"Solar controller", fridge:"Fridge", wiring:"Wiring", sealant:"Sealant", primer:"Primer", filler:"Filler", degreaser:"Degreaser", battery:"Batteries", bed:"Bed", frame:"Bed frame"};
+
+function partStates(v) {
+  const out = {};
+  for (const p of v.done) out[p] = {st: "f", name: NAMES[p] || p, id: null};
+  for (const it of v.items) {
+    const p = it.part || it.id, st = state(it), o = out[p];
+    if (o && o.id === null) continue;
+    if (!o) { out[p] = {st, name: it.name, id: it.id}; continue; }
+    o.st = (o.st === "f" && st === "f") ? "f" : (o.st === "n" && st === "n") ? "n" : "p";
+    o.name += " and " + it.name;
   }
-  /* the van itself: dashed outline until it is bought */
-  const v = byId.van, vs = v ? state(v) : "f";
-  const bodyStyle = vs === "f" ? 'fill="var(--body)" stroke="var(--line)" stroke-width="4"'
-    : vs === "p" ? 'fill="var(--body)" stroke="var(--bluefill)" stroke-width="4"'
-    : 'fill="var(--body)" stroke="var(--line)" stroke-width="4" stroke-dasharray="12 8"';
-  const body = '<path d="M40 232V78q0-20 20-20h412q18 0 30 16l58 76q20 6 20 30v52z" ' + bodyStyle + ' stroke-linejoin="round"/>';
-  svg.innerHTML =
-    '<defs><pattern id="hatch' + svg.id + '" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffffff"/><rect width="4" height="8" fill="#6a3fa6"/></pattern></defs>' +
-    '<ellipse cx="320" cy="282" rx="290" ry="10" fill="#000" opacity=".14"/>' +
-    (v ? tag("van", v) + '><title>' + esc(v.name) + '</title>' + body + '</g>' : body) +
-    '<path d="M44 214h536" stroke="var(--line)" stroke-width="2" opacity=".25"/>' +
-    '<path d="M410 62v168" stroke="var(--line)" stroke-width="3"/>' +
-    '<rect x="112" y="86" width="136" height="66" rx="6" fill="#cfe0f7" stroke="var(--line)" stroke-width="3"/>' +
-    '<rect x="262" y="86" width="130" height="66" rx="6" fill="#cfe0f7" stroke="var(--line)" stroke-width="3"/>' +
-    '<path d="M432 80h52l50 66h-102z" fill="#cfe0f7" stroke="var(--line)" stroke-width="3"/>' +
-    '<rect x="420" y="160" width="26" height="6" rx="3" fill="var(--line)"/>' +
-    '<rect x="566" y="184" width="16" height="14" rx="3" fill="#f59a3c" stroke="var(--line)" stroke-width="2"/>' +
-    '<circle cx="150" cy="240" r="44" fill="var(--hero)"/><circle cx="478" cy="240" r="44" fill="var(--hero)"/>' +
-    '<circle cx="150" cy="240" r="36" fill="#1b1f2e"/><circle cx="478" cy="240" r="36" fill="#1b1f2e"/>' +
-    '<circle cx="150" cy="240" r="15" fill="#b8bdc9"/><circle cx="478" cy="240" r="15" fill="#b8bdc9"/>' +
-    parts;
+  return out;
+}
+function drawPic(v) {
+  const svg = $("#vpic"), ps = partStates(v), hid = "hatch-" + v.key;
+  const style = st => st === "f" ? 'fill="var(--bluefill)" stroke="var(--bluefill)" stroke-width="3"'
+    : st === "p" ? 'fill="url(#' + hid + ')" stroke="var(--bluefill)" stroke-width="3"'
+    : 'fill="#ffffff" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 5"';
+  const open = (key, p) => p.id ? '<g class="part" tabindex="0" role="button" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + '" ' : '<g ';
+  const car = v.kind === "car", PARTS = car ? CAR_PARTS : VAN_PARTS, ORDER = car ? CAR_ORDER : VAN_ORDER;
+  const whole = ps[car ? "car" : "van"] || {st: "f", name: NAMES[car ? "car" : "van"], id: null};
+  const bodyStyle = whole.st === "f" ? 'stroke="var(--line)"' : whole.st === "p" ? 'stroke="var(--bluefill)"' : 'stroke="var(--line)" stroke-dasharray="12 8"';
+  const bodyPath = car ? "M70 226V172q0-18 18-24l78-12 78-50q14-8 32-8h150q22 0 38 14l74 66q34 4 40 30v38z" : "M40 232V78q0-20 20-20h412q18 0 30 16l58 76q20 6 20 30v52z";
+  const body = open("body", whole) + '><title>' + esc(whole.name) + '</title><path d="' + bodyPath + '" fill="var(--body)" stroke-width="4" stroke-linejoin="round" ' + bodyStyle + '/></g>';
+  const wx = car ? [170, 470] : [150, 478], wy = car ? 228 : 240, wr = car ? 34 : 36;
+  let fixed = car
+    ? '<path d="M190 140l66-44h76v44z" fill="#cfe0f7" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M344 96h92l40 44h-132z" fill="#cfe0f7" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M338 92v134" stroke="var(--line)" stroke-width="3"/><path d="M74 206h500" stroke="var(--line)" stroke-width="2" opacity=".25"/>' +
+      '<rect x="384" y="150" width="22" height="6" rx="3" fill="var(--line)"/><rect x="566" y="184" width="14" height="12" rx="3" fill="#f59a3c" stroke="var(--line)" stroke-width="2"/>' +
+      '<path d="M446 92q12-4 22 6l62 64h-44z" fill="#cfe0f7" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>'
+    : '<path d="M44 214h536" stroke="var(--line)" stroke-width="2" opacity=".25"/><path d="M410 62v168" stroke="var(--line)" stroke-width="3"/>' +
+      '<rect x="112" y="86" width="136" height="66" rx="6" fill="#cfe0f7" stroke="var(--line)" stroke-width="3"/>' +
+      '<rect x="262" y="86" width="130" height="66" rx="6" fill="#cfe0f7" stroke="var(--line)" stroke-width="3"/>' +
+      '<path d="M432 80h52l50 66h-102z" fill="#cfe0f7" stroke="var(--line)" stroke-width="3"/>' +
+      '<rect x="420" y="160" width="26" height="6" rx="3" fill="var(--line)"/><rect x="566" y="184" width="16" height="14" rx="3" fill="#f59a3c" stroke="var(--line)" stroke-width="2"/>';
+  for (const x of wx) fixed += '<circle cx="' + x + '" cy="' + wy + '" r="' + (wr + 8) + '" fill="var(--track)"/><circle cx="' + x + '" cy="' + wy + '" r="' + wr + '" fill="#1b1f2e"/><circle cx="' + x + '" cy="' + wy + '" r="' + Math.round(wr * .42) + '" fill="#b8bdc9"/>';
+  let parts = "";
+  for (const k of ORDER) { const p = ps[k]; if (!p || !PARTS[k]) continue; parts += open(k, p) + style(p.st) + '><title>' + esc(p.name) + '</title>' + PARTS[k] + '</g>'; }
+  svg.setAttribute("aria-label", v.short + ": parts done and still needed");
+  svg.innerHTML = '<defs><pattern id="' + hid + '" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffffff"/><rect width="4" height="8" fill="#6a3fa6"/></pattern></defs>' +
+    '<ellipse cx="320" cy="282" rx="290" ry="10" fill="#000" opacity=".14"/>' + body + fixed + parts;
 }
 
-/* tags */
+/* ---------- tags ---------- */
 const tick = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M6 11.5l3.2 3L16 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
-function tagHTML(it, vanLabel) {
-    const st = state(it), pct = Math.min(100, it.raised / it.price * 100);
-    return '<article class="tag" id="tag-' + esc(it.id) + '">' +
-      '<span class="van">' + esc(vanLabel) + '</span>' +
-      '<h3>' + esc(it.name) + '</h3><p>' + esc(it.note) + '</p>' +
-      '<div class="price"><b>' + money(it.price) + '</b><span>' + (st === "f" ? "fully funded" : money(it.raised) + " raised") + '</span></div>' +
-      '<div class="meter" aria-hidden="true"><i style="width:' + pct.toFixed(0) + '%"></i></div>' +
-      (st === "f" ? '<div class="done">' + tick + 'Funded, thank you</div>'
-                  : '<button class="btn" data-fund="' + esc(it.id) + '">' + (st === "p" ? "Chip in, " + money(left(it)) + " to go" : "Fund this part") + '</button>' +
-                    (CONFIG.email && it.id !== "van" ? '<a class="give" href="' + esc(giveLink(it.name)) + '">Have one to give? Let us know</a>' : '')) +
-      '</article>';
+function tagHTML(it, label) {
+  const st = state(it), pct = Math.min(100, it.raised / it.price * 100);
+  return '<article class="tag" id="tag-' + esc(it.id) + '"><span class="van">' + esc(label) + '</span>' +
+    '<h3>' + esc(it.name) + '</h3><p>' + esc(it.note || "") + '</p>' +
+    '<div class="price"><b>' + money(it.price) + '</b><span>' + (st === "f" ? "fully funded" : money(it.raised) + " raised") + '</span></div>' +
+    '<div class="meter" aria-hidden="true"><i style="width:' + pct.toFixed(0) + '%"></i></div>' +
+    (st === "f" ? '<div class="done">' + tick + 'Funded, thank you</div>'
+      : '<button class="btn" data-fund="' + esc(it.id) + '">' + (st === "p" ? "Chip in, " + money(left(it)) + " to go" : "Fund this") + '</button>' +
+        (CONFIG.email && it.part !== "van" && it.part !== "plate" ? '<a class="give" href="' + esc(giveLink(it.name)) + '">Have one to give? Let us know</a>' : '')) +
+    '</article>';
 }
 function drawGrid() {
-  const list = ITEMS.filter(i => filter === "all" || (filter === "funded" ? state(i) === "f" : state(i) !== "f"));
-  $("#grid").innerHTML = list.length ? list.map(it => tagHTML(it, CONFIG.vanName)).join("") : '<div class="empty">Nothing here yet.</div>';
+  const v = cur, list = v.items.filter(i => filter === "all" || (filter === "funded" ? state(i) === "f" : state(i) !== "f"));
+  $("#vgrid").innerHTML = list.length ? list.map(it => tagHTML(it, v.short)).join("") : '<div class="empty">Nothing here yet.</div>';
 }
-function drawJazz() {
-  const J = JAZZ;
-  $("#jzname").textContent = J.name;
-  $("#jzbadge").textContent = J.status;
-  const paid = J.spend.filter(r => !r.donated).reduce((s, r) => s + r.amount, 0);
-  const given = J.spend.filter(r => r.donated).reduce((s, r) => s + r.amount, 0);
-  const need = J.todo.reduce((s, i) => s + left(i), 0);
-  const lo = J.future.reduce((s, f) => s + (f.low || 0), 0), hi = J.future.reduce((s, f) => s + (f.high || 0), 0);
-  $("#jzmoney").innerHTML = [[money2(need), "still needed to get it on the road"], [money2(paid), "spent so far"], [money2(given), "donated, including the car itself"], [money(lo) + " to " + money(hi), "of repairs coming up"]]
-    .map(c => '<div class="mc"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>').join("");
-  $("#jzgrid").innerHTML = J.todo.map(it => tagHTML(it, "Jazzy Jazz")).join("");
-  const sum = J.spend.reduce((s, r) => s + r.amount, 0);
-  $("#jztable").innerHTML = '<thead><tr><th>Date</th><th>Item</th><th>Where from</th><th class="n">Amount</th></tr></thead><tbody>' +
-    J.spend.map(r => '<tr><td data-l="Date">' + esc(r.date || "") + '</td><td data-l="Item">' + esc(r.item) + (r.donated ? ' <span class="don">Donated' + (r.by ? ' by ' + esc(r.by) : '') + '</span>' : '') + '</td><td data-l="Where from">' + esc(r.donated ? "" : r.from || "") + '</td><td data-l="Amount" class="n">' + money2(r.amount) + '</td></tr>').join("") +
-    '</tbody><tfoot><tr><td>Total</td><td></td><td></td><td class="n">' + money2(sum) + '</td></tr></tfoot>';
-  const names = [...new Set(J.spend.map(r => r.by).filter(Boolean))];
-  $("#jzthanks").textContent = names.length ? "Thank you to " + names.join(", ") + ", and everyone helping get this car to its new owner." : "";
-  $("#jzfuture").innerHTML = '<thead><tr><th>Repair</th><th>Flagged by</th><th class="n">Estimate</th></tr></thead><tbody>' +
-    J.future.map(f => '<tr><td data-l="Repair">' + esc(f.item) + (f.note ? ' <span class="muted">(' + esc(f.note.toLowerCase()) + ')</span>' : '') + '</td><td data-l="Flagged by">' + esc(f.by || "") + '</td><td data-l="Estimate" class="n">' + (f.low == null ? "To come" : money(f.low) + " to " + money(f.high)) + '</td></tr>').join("") +
+
+/* ---------- spending ---------- */
+function drawLedger() {
+  const v = cur, S = v.spend;
+  $("#vledger").hidden = false;
+  if (!S.length) { $("#vlfilt").innerHTML = ""; $("#vtable").innerHTML = '<tbody><tr><td>Nothing spent yet. Every purchase will be listed here as it happens.</td></tr></tbody>'; $("#vthanks").textContent = ""; return; }
+  const hasDate = S.some(r => r.date), hasCat = S.some(r => r.category);
+  const cats = [...new Set(S.map(r => r.category).filter(Boolean))];
+  $("#vlfilt").innerHTML = cats.length > 2 ? ["all", ...cats].map(c => '<button class="chip" data-lf="' + esc(c) + '" aria-pressed="' + (c === lf) + '">' + (c === "all" ? "Everything" : esc(c)) + '</button>').join("") : "";
+  const rows = S.filter(r => lf === "all" || r.category === lf);
+  const sum = sumBy(rows, r => r.amount);
+  const head = (hasDate ? '<th>Date</th>' : '') + '<th>Item</th>' + (hasCat ? '<th>Category</th>' : '') + '<th>Where from</th><th class="n">Amount</th>';
+  $("#vtable").innerHTML = '<thead><tr>' + head + '</tr></thead><tbody>' + rows.map(r =>
+    '<tr>' + (hasDate ? '<td data-l="Date">' + esc(r.date || "") + '</td>' : '') +
+    '<td data-l="Item">' + esc(r.item) + (r.donated ? ' <span class="don">Donated' + (r.by ? ' by ' + esc(r.by) : '') + '</span>' : '') + '</td>' +
+    (hasCat ? '<td data-l="Category">' + esc(r.category || "") + '</td>' : '') +
+    '<td data-l="Where from">' + esc(r.from || "") + '</td>' +
+    '<td data-l="Amount" class="n">' + (r.amount == null ? "Donated" : money2(r.amount)) + '</td></tr>').join("") +
+    '</tbody><tfoot><tr><td>Total' + (lf === "all" ? "" : ", " + esc(lf)) + '</td>' + '<td></td>'.repeat((hasDate ? 1 : 0) + (hasCat ? 1 : 0) + 1) + '<td class="n">' + money2(sum) + '</td></tr></tfoot>';
+  const names = [...new Set(S.map(r => r.by).filter(Boolean))];
+  $("#vthanks").textContent = names.length ? "A big thank you to " + names.join(", ") + ", and everyone who gave materials, labour and money to " + v.short + "." : "";
+}
+function drawFuture() {
+  const F = cur.future;
+  $("#vfuture").hidden = !F.length;
+  if (!F.length) return;
+  const lo = sumBy(F, f => f.low), hi = sumBy(F, f => f.high);
+  $("#vftable").innerHTML = '<thead><tr><th>Repair</th><th>Flagged by</th><th class="n">Estimate</th></tr></thead><tbody>' +
+    F.map(f => '<tr><td data-l="Repair">' + esc(f.item) + (f.note ? ' <span class="muted">(' + esc(f.note.toLowerCase()) + ')</span>' : '') + '</td><td data-l="Flagged by">' + esc(f.by || "") + '</td><td data-l="Estimate" class="n">' + (f.low == null ? "To come" : money(f.low) + " to " + money(f.high)) + '</td></tr>').join("") +
     '</tbody><tfoot><tr><td>Total estimate</td><td></td><td class="n">' + money(lo) + " to " + money(hi) + '</td></tr></tfoot>';
 }
 
-/* donate dialog */
+/* ---------- one vehicle's whole view ---------- */
+const chk = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+function show(key, scroll) {
+  const v = VEHICLES.find(x => x.key === key) || VEHICLES.find(x => x.items.length) || VEHICLES[0];
+  if (cur !== v) { filter = "all"; lf = "all"; }
+  cur = v;
+  $("#vtitle").textContent = v.title;
+  $("#vintro").textContent = v.intro;
+  $("#vbadge").textContent = v.status;
+  $("#vtrack").innerHTML = v.milestones.map(m =>
+    '<li class="' + (m.done ? "d" : m.ready ? "r" : "") + '"><span class="dot">' + (m.done ? chk : "") + '</span>' + esc(m.name) +
+    '<small>' + (m.done ? "Done" : m.ready ? (m.date ? "Booked for " + esc(m.date) : "Next up") : "To do") + '</small></li>').join("");
+  drawPic(v);
+  const live = v.items.length > 0;
+  $("#vlegend").hidden = !live;
+  $("#vcap").textContent = live ? "" : (v.doneCaption || "Every part is done.");
+  /* money cards */
+  const paid = sumBy(v.spend.filter(r => !r.donated), r => r.amount);
+  const given = sumBy(v.spend.filter(r => r.donated), r => r.amount);
+  const unvalued = v.spend.filter(r => r.donated && r.amount == null).length;
+  const inFund = sumBy(v.funding, f => f.amount);
+  const cards = [];
+  if (live) cards.push([money(targetOf(v) - raisedOf(v)), "still needed, of a " + money(targetOf(v)) + " target"]);
+  if (live && raisedOf(v) > 0) cards.push([money(raisedOf(v)), "raised so far"]);
+  if (v.spend.length) cards.push([money2(paid), "spent so far"]);
+  for (const f of v.funding) cards.push([money2(f.amount), "raised through " + f.source]);
+  if (v.funding.length && paid > inFund) cards.push([money2(paid - inFund), "covered out of pocket by our team"]);
+  if (given || unvalued) cards.push([given ? money2(given) : unvalued + " items", "of donated goods" + (unvalued && given ? ", plus " + unvalued + " donated items and labour" : "")]);
+  if (v.future.length) cards.push([money(sumBy(v.future, f => f.low)) + " to " + money(sumBy(v.future, f => f.high)), "of repairs coming up"]);
+  $("#vmoney").innerHTML = cards.slice(0, 4).map(c => '<div class="mc"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>').join("");
+  $("#vwish").hidden = !live;
+  $("#vfilters").hidden = v.items.length < 6;
+  for (const x of document.querySelectorAll(".chip[data-f]")) x.setAttribute("aria-pressed", String(x.dataset.f === filter));
+  if (live) drawGrid();
+  drawLedger();
+  drawFuture();
+  drawTabs();
+  if (scroll) $("#vehicle").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+
+/* ---------- donate dialog ---------- */
+const owner = id => VEHICLES.find(v => v.items.some(i => i.id === id));
 function drawMethods() {
-  const it = current, amt = amount;
-  const label = it.name + " (" + (it.id.startsWith("jazz-") ? "Jazzy Jazz" : CONFIG.vanName) + ")";
+  const it = current, amt = amount, label = it.name + " (" + owner(it.id).short + ")";
   let h = "";
   if (CONFIG.paypalEmail) {
-    const url = "https://www.paypal.com/donate/?business=" + encodeURIComponent(CONFIG.paypalEmail) +
-      "&currency_code=AUD&item_name=" + encodeURIComponent(label) + (amt ? "&amount=" + amt : "");
+    const url = "https://www.paypal.com/donate/?business=" + encodeURIComponent(CONFIG.paypalEmail) + "&currency_code=AUD&item_name=" + encodeURIComponent(label) + (amt ? "&amount=" + amt : "");
     h += '<div class="method"><h4>Card or PayPal</h4><p>Opens PayPal in a new tab. You can pay by card without an account.</p><a class="btn pay" href="' + esc(url) + '" target="_blank" rel="noopener">Give ' + (amt ? money(amt) : "") + ' with PayPal</a></div>';
   }
   const b = CONFIG.bank;
   if (b.bsb || b.payid) {
-    h += '<div class="method"><h4>Bank transfer</h4><p>No fees, so every cent reaches the van. Please use the reference.</p><dl class="kv">' +
-      (b.payid ? '<dt>PayID</dt><dd>' + esc(b.payid) + '</dd>' : '') +
-      (b.name ? '<dt>Account name</dt><dd>' + esc(b.name) + '</dd>' : '') +
+    h += '<div class="method"><h4>Bank transfer</h4><p>No fees, so every cent reaches the vehicle. Please use the reference.</p><dl class="kv">' +
+      (b.payid ? '<dt>PayID</dt><dd>' + esc(b.payid) + '</dd>' : '') + (b.name ? '<dt>Account name</dt><dd>' + esc(b.name) + '</dd>' : '') +
       (b.bsb ? '<dt>BSB</dt><dd>' + esc(b.bsb) + '</dd><dt>Account</dt><dd>' + esc(b.account) + '</dd>' : '') +
-      (amt ? '<dt>Amount</dt><dd>' + money(amt) + '</dd>' : '') +
-      '<dt>Reference</dt><dd>' + esc(ref(it)) + '</dd></dl></div>';
+      (amt ? '<dt>Amount</dt><dd>' + money(amt) + '</dd>' : '') + '<dt>Reference</dt><dd>' + esc(ref(it)) + '</dd></dl></div>';
   }
   if (!h) h = '<div class="method"><h4>Payment options are being set up</h4><p>Thanks for wanting to help. Ways to pay will appear here very soon' + (CONFIG.facebook ? ', or message us on Facebook' : '') + '.</p></div>';
   $("#methods").innerHTML = h;
@@ -655,84 +757,52 @@ function setAmount(v) {
   drawMethods();
 }
 function openFund(id) {
-  current = ITEMS.concat(JAZZ.todo).find(i => i.id === id); if (!current) return;
-  const rem = left(current);
+  const v = owner(id); if (!v) return;
+  current = v.items.find(i => i.id === id);
+  const rem = Math.round(left(current) * 100) / 100;
   $("#dtitle").textContent = "Fund: " + current.name;
   $("#dsub").textContent = money(rem) + " still needed for this. Choose how much to give.";
-  const opts = [...new Set([rem, 20, 50, 100].filter(v => v <= rem))];
-  $("#amts").innerHTML = opts.map(v => '<button type="button" class="amt" data-v="' + v + '" aria-pressed="false">' + (v === rem ? "All " + money(v) : money(v)) + '</button>').join("");
+  const opts = [...new Set([rem, 20, 50, 100].filter(x => x <= rem))];
+  $("#amts").innerHTML = opts.map(x => '<button type="button" class="amt" data-v="' + x + '" aria-pressed="false">' + (x === rem ? "All " + money(x) : money(x)) + '</button>').join("");
   $("#custom").value = "";
   setAmount(rem);
-  const d = $("#dlg");
-  if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  const d = $("#dlg"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
 
-/* van one */
-let lf = "all";
-function drawPilot() {
-  const P = PILOT;
-  $("#p1name").textContent = P.name;
-  $("#p1badge").textContent = P.status;
-  const chk = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
-  $("#p1track").innerHTML = P.milestones.map(m =>
-    '<li class="' + (m.done ? "d" : m.ready ? "r" : "") + '"><span class="dot">' + (m.done ? chk : "") + '</span>' + esc(m.name) +
-    '<small>' + (m.done ? (m.date ? esc(m.date) : "Done") : m.ready ? (m.date ? "Booked for " + esc(m.date) : "Next up") : "To do") + '</small></li>').join("");
-  const paid = P.spend.filter(r => !r.donated).reduce((s, r) => s + (r.amount || 0), 0);
-  const given = P.spend.filter(r => r.donated).reduce((s, r) => s + (r.amount || 0), 0);
-  const unvalued = P.spend.filter(r => r.donated && r.amount == null).length;
-  const raisedIn = P.funding.reduce((s, f) => s + f.amount, 0);
-  const cards = [];
-  if (P.spend.length) cards.push([money2(paid), "spent on the van, parts and repairs"]);
-  for (const f of P.funding) cards.push([money2(f.amount), "raised through " + f.source]);
-  if (paid > raisedIn) cards.push([money2(paid - raisedIn), "covered out of pocket by our team"]);
-  if (given || unvalued) cards.push([given ? money2(given) : unvalued + " items", "of donated materials" + (unvalued && given ? ", plus " + unvalued + " donated items and labour" : "")]);
-  $("#p1money").innerHTML = cards.map(c => '<div class="mc"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>').join("");
-  const cats = [...new Set(P.spend.map(r => r.category).filter(Boolean))];
-  $("#p1filt").innerHTML = cats.length > 1 ? ["all", ...cats].map(c => '<button class="chip" data-lf="' + esc(c) + '" aria-pressed="' + (c === lf) + '">' + (c === "all" ? "Everything" : esc(c)) + '</button>').join("") : "";
-  const names = [...new Set(P.spend.map(r => r.by).filter(Boolean))];
-  $("#p1thanks").textContent = names.length ? "A big thank you to " + names.join(", ") + ", and everyone who gave materials, labour and money to get this van on the road." : "";
-  const rows = P.spend.filter(r => lf === "all" || r.category === lf);
-  if (!P.spend.length) { $("#p1table").innerHTML = '<tbody><tr><td>The full spending list for this van is being added.</td></tr></tbody>'; return; }
-  const sum = rows.reduce((s, r) => s + (r.amount || 0), 0);
-  $("#p1table").innerHTML = '<thead><tr><th>Item</th><th>Category</th><th>Where from</th><th class="n">Amount</th></tr></thead><tbody>' +
-    rows.map(r => '<tr><td data-l="Item">' + esc(r.item) + (r.donated ? ' <span class="don">Donated' + (r.by ? ' by ' + esc(r.by) : '') + '</span>' : '') + '</td><td data-l="Category">' + esc(r.category || "") + '</td><td data-l="Where from">' + esc(r.from || "") + '</td><td data-l="Amount" class="n">' + (r.amount == null ? "Donated" : money2(r.amount)) + '</td></tr>').join("") +
-    '</tbody><tfoot><tr><td>Total' + (lf === "all" ? "" : ", " + esc(lf)) + '</td><td></td><td></td><td class="n">' + money2(sum) + '</td></tr></tfoot>';
-}
-document.addEventListener("click", e => {
-  const c = e.target.closest("[data-lf]"); if (c) { lf = c.dataset.lf; drawPilot(); }
-});
-
-/* events */
-document.addEventListener("click", e => {
-  const f = e.target.closest("[data-fund]"); if (f) openFund(f.dataset.fund);
-  const a = e.target.closest(".amt"); if (a) { $("#custom").value = ""; setAmount(+a.dataset.v); }
-  const c = e.target.closest(".chip[data-f]");
-  if (c) { filter = c.dataset.f; for (const x of document.querySelectorAll(".chip")) x.setAttribute("aria-pressed", String(x === c)); drawGrid(); }
-  const p = e.target.closest(".part"); if (p) goTag(p.dataset.id);
-});
-document.addEventListener("keydown", e => {
-  const p = e.target.closest && e.target.closest(".part");
-  if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); goTag(p.dataset.id); }
-});
-$("#custom").addEventListener("input", e => {
-  const v = Math.round(parseFloat(e.target.value));
-  if (v > 0) setAmount(v);
-});
-$("#dform").addEventListener("submit", e => { if (e.submitter && e.submitter.value === "close") return; e.preventDefault(); });
+/* ---------- events ---------- */
 function goTag(id) {
   filter = "all";
-  for (const x of document.querySelectorAll(".chip")) x.setAttribute("aria-pressed", String(x.dataset.f === "all"));
+  for (const x of document.querySelectorAll(".chip[data-f]")) x.setAttribute("aria-pressed", String(x.dataset.f === "all"));
   drawGrid();
   const t = document.getElementById("tag-" + id); if (!t) return;
   t.classList.add("hl"); t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
   setTimeout(() => t.classList.remove("hl"), 2200);
 }
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-fund]"); if (f) openFund(f.dataset.fund);
+  const a = e.target.closest(".amt"); if (a) { $("#custom").value = ""; setAmount(+a.dataset.v); }
+  const c = e.target.closest(".chip[data-f]");
+  if (c) { filter = c.dataset.f; for (const x of document.querySelectorAll(".chip[data-f]")) x.setAttribute("aria-pressed", String(x === c)); drawGrid(); }
+  const l = e.target.closest("[data-lf]"); if (l) { lf = l.dataset.lf; drawLedger(); }
+  const p = e.target.closest(".part"); if (p) goTag(p.dataset.id);
+  const vlink = e.target.closest('a[href^="#"]');
+  if (vlink && VEHICLES.some(v => "#" + v.key === vlink.getAttribute("href"))) {
+    e.preventDefault(); const k = vlink.getAttribute("href").slice(1);
+    try { history.replaceState(null, "", "#" + k); } catch (err) {}
+    show(k, true);
+  }
+  if (!e.target.closest("#vans")) $("#vans").removeAttribute("open");
+  else if (e.target.closest("#vmenu a")) $("#vans").removeAttribute("open");
+});
+document.addEventListener("keydown", e => {
+  const p = e.target.closest && e.target.closest(".part");
+  if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); goTag(p.dataset.id); }
+});
+$("#custom").addEventListener("input", e => { const x = Math.round(parseFloat(e.target.value)); if (x > 0) setAmount(x); });
+$("#dform").addEventListener("submit", e => { if (e.submitter && e.submitter.value === "close") return; e.preventDefault(); });
+window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (VEHICLES.some(v => v.key === k)) show(k, true); });
 
-drawPilot();
-drawJazz();
-drawVan($("#van"), ITEMS, true);
-drawVan($("#van1"), PILOT.parts.map(id => ({id, name:id, price:1, raised:1})), false);
-drawGrid();
+show(location.hash.slice(1), false);
 }
 </script>
 </body>
