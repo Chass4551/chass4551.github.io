@@ -370,6 +370,7 @@ const CONFIG = {
 
 /* media coverage: add the newest at the top. */
 const MEDIA = [
+  {outlet:"Channel 7 News", title:"CHASS on Channel 7 News", date:"December 2026", link:"https://www.facebook.com/share/v/19wS4CTd9i/"},
   /* {outlet:"Sunshine Coast News", title:"Headline of the article", date:"December 2026", link:"https://..."}, */
 ];
 
@@ -555,7 +556,7 @@ const giveLink = what => "mailto:" + CONFIG.email + "?subject=" + encodeURICompo
 if (CONFIG.email) { $("#givemail").href = giveLink("an item or my time"); $("#giveaddr").textContent = "Or email " + CONFIG.email; } else $("#givemail").style.display = "none";
 if (CONFIG.facebook) { const g = $("#givefb"); g.href = "https://m.me/" + CONFIG.facebook.replace(/\/+$/, "").split("/").pop(); g.target = "_blank"; g.rel = "noopener"; } else $("#givefb").style.display = "none";
 $("#contact").textContent = CONFIG.email ? "Questions? Email us at " + CONFIG.email + "." : "";
-$("#mgrid").innerHTML = MEDIA.length ? MEDIA.map(m => '<a class="art" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span class="src">' + esc(m.outlet) + '</span><h3>' + esc(m.title) + '</h3><small>' + esc(m.date || "") + (m.date ? " · " : "") + 'Read the article</small></a>').join("")
+$("#mgrid").innerHTML = MEDIA.length ? MEDIA.map(m => '<a class="art" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span class="src">' + esc(m.outlet) + '</span><h3>' + esc(m.title) + '</h3><small>' + esc(m.date || "") + (m.date ? " · " : "") + (/facebook\.com|youtube\.com|youtu\.be/.test(m.link) ? 'Watch the video' : 'Read the article') + '</small></a>').join("")
   : '<div class="empty">Stories about CHASS will appear here.' + (CONFIG.email ? ' Journalists can reach us at ' + esc(CONFIG.email) + '.' : '') + '</div>';
 
 /* ---------- vehicle menu and tabs ---------- */
