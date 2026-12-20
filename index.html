@@ -783,6 +783,23 @@ function drawMethods() {
   $("#methods").innerHTML = h;
   if (pp) loadCard().catch(() => { $("#ppmsg").textContent = "Card payments didn't load. Please try again, or use bank transfer."; });
 }
+function setAmount(v) {
+  amount = v;
+  for (const b of document.querySelectorAll(".amt")) b.setAttribute("aria-pressed", String(+b.dataset.v === v));
+  drawMethods();
+}
+function openFund(id) {
+  const v = owner(id); if (!v) return;
+  current = v.items.find(i => i.id === id);
+  const rem = Math.round(left(current) * 100) / 100;
+  $("#dtitle").textContent = "Fund: " + current.name;
+  $("#dsub").textContent = money(rem) + " still needed for this. Choose how much to give.";
+  const opts = [...new Set([rem, 20, 50, 100].filter(x => x <= rem))];
+  $("#amts").innerHTML = opts.map(x => '<button type="button" class="amt" data-v="' + x + '" aria-pressed="false">' + (x === rem ? "All " + money(x) : money(x)) + '</button>').join("");
+  $("#custom").value = "";
+  setAmount(rem);
+  const d = $("#dlg"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+}
 let sqLoad = null, sqCard = null;
 function loadCard() {
   if (!sqLoad) sqLoad = new Promise((ok, bad) => {
