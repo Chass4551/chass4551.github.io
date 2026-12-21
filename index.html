@@ -522,7 +522,8 @@ const VEHICLES = [
     {id:"jazz-swaybushes", name:"Front sway bar mounting bushes", price:30, raised:0, note:"Rubber bushes that hold the sway bar firmly in place.", part:"suspension"},
     {id:"jazz-armbushes", name:"Front lower control arm bushes", price:60, raised:0, note:"Keep the front wheels steady and steering straight.", part:"suspension"},
     {id:"jazz-rocker", name:"Rocker cover gasket", price:50, raised:0, note:"Stops oil leaking from the top of the engine.", part:"engine"},
-    {id:"jazz-gearbox", name:"Gearbox fix", price:400, raised:0, note:"Fixes the noisy gearbox so the car is reliable to drive.", part:"gearbox"}
+    {id:"jazz-gearbox", name:"Gearbox fix", price:400, raised:0, note:"Fixes the noisy gearbox so the car is reliable to drive.", part:"gearbox"},
+    {id:"jazz-clutch", name:"Clutch", price:348, raised:0, note:"A new clutch, quoted by Adrian's Mechanical.", part:"gearbox"}
   ],
     funding:[],
     spend:[
@@ -544,10 +545,7 @@ const VEHICLES = [
     {item:"Hooks and brackets", category:"Comfort", from:"Bunnings", date:"17 Nov 2026", amount:6.56},
     {item:"Power bank and 12V car port charger", category:"Comfort", from:"BCF Birtinya (20% discount from Ray)", date:"17 Nov 2026", amount:121.58}
   ],
-    future:[
-    {item:"Clutch", low:328, high:348, note:"New", by:"Adrian's Mechanical, Nov 2026"},
-    {item:"Struts", low:null, high:null, note:"Price to come", by:"Adrian's Mechanical, Nov 2026"}
-  ]
+    future:[]
   }
 ];
 /* ===== END OF EDIT PART ===== */
@@ -625,7 +623,7 @@ const CAR_PARTS = {
   gearbox:    '<rect class="shape" x="392" y="190" width="40" height="16" rx="4"/>'
 };
 const CAR_ORDER = ["shields","windscreen","curtains","mattress","fan","sunshade","mirror","switch","plate","suspension","engine","gearbox"];
-const NAMES = {suspension:"Front suspension", engine:"Rocker cover gasket", gearbox:"Gearbox", shields:"Weather shields", windscreen:"Windscreen", mattress:"Mattress", curtains:"Curtains", fan:"Fan and light", sunshade:"Sunshade", mirror:"Rear view mirror", switch:"Power window switch", plate:"Rego and transfer", car:"The car", van:"The van",
+const NAMES = {suspension:"Front suspension", engine:"Rocker cover gasket", gearbox:"Gearbox and clutch", shields:"Weather shields", windscreen:"Windscreen", mattress:"Mattress", curtains:"Curtains", fan:"Fan and light", sunshade:"Sunshade", mirror:"Rear view mirror", switch:"Power window switch", plate:"Rego and transfer", car:"The car", van:"The van",
   solar:"Solar panel", controller:"Solar controller", fridge:"Fridge", wiring:"Wiring", sealant:"Sealant", primer:"Primer", filler:"Filler", degreaser:"Degreaser", battery:"Batteries", bed:"Bed", frame:"Bed frame"};
 
 function partStates(v) {
